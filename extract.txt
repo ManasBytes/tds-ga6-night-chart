@@ -1,6 +1,4 @@
-How the values were extracted (reproducible):
-1. Open the chart page (/questionData) in a signed-in browser (Playwright over CDP).
-2. The page embeds a JSON object {type, points:[{label, bucket, image}]}. Each point's exact revenue is NOT text: it is a base64 PNG of digits drawn in a 7-segment style font.
-3. Decode each PNG, upscale 6x, and read the 5 digits (tesseract fails on this font, so they were read visually).
-4. Cross-check: each point's bucket is about value/5000 rounded, and all 12 values agree with their bucket.
-Assignment ID is printed on the page.
+How the values were extracted
+1. Saved the chart page HTML. The page script embeds a "points" array: label (D01..D12), bucket (plot height only, rough) and image (base64 PNG, 96x33, 1-bit pixel font) showing the exact whole-dollar revenue in digits.
+2. Decoded each PNG from the page source, read the digits (cross-checked bucket*5k ~ value for every point).
+3. Assignment ID is printed on the page.
